@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-terraform",
+  "name": "Terraform",
+  "description": "Terraform workspace, shown inside a directory tree with a .terraform directory.",
+  "target": "segment",
+  "variable": "pr_terraform",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors",
+      "zpm-zsh/helpers"
+    ],
+    "commands": []
+  },
+  "settings": {
+    "PR_TERRAFORM_SYMBOL": {
+      "type": "string",
+      "default": "󱁢",
+      "description": "Symbol before the workspace name."
+    }
+  },
+  "variants": [
+    {
+      "id": "workspace",
+      "description": "Inside a Terraform directory: symbol and workspace name in magenta.",
+      "when": {
+        "projects": "terraform"
+      },
+      "sample": [
+        {
+          "text": "{PR_TERRAFORM_SYMBOL} ",
+          "style": [
+            "magenta",
+            "bold"
+          ]
+        },
+        {
+          "text": "default",
+          "style": [
+            "magenta",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No .terraform directory up the tree.",
+      "sample": []
+    }
+  ]
+}
