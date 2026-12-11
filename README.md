@@ -1,6 +1,6 @@
 # Plugin for ZSH who display Terraform workspace
 
-Plugin creates a global variable `pr_terraform` with the current Terraform workspace. It is shown in a directory that has a `.terraform` directory in it or in any parent. The workspace is read from `.terraform/environment` without running terraform; when the file is missing the workspace is `default`.
+Plugin creates a global variable `pr_terraform` with the current Terraform workspace. It is shown in a directory that has a `.terraform` directory in it or in any parent. The workspace is read from `.terraform/environment` without running terraform; `$TF_WORKSPACE` takes precedence over the file; when neither is set the workspace is `default`.
 
 ### Example
 
@@ -18,7 +18,7 @@ Set these before the prompt is drawn; they are read on every prompt.
 
 ## Installation
 
-### This plugin depends on [zsh-helpers](https://github.com/zpm-zsh/helpers) and [zsh-colors](https://github.com/zpm-zsh/colors)
+### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors)
 
 If you use [zpm](https://github.com/zpm-zsh/zpm) you don't need to do anything.
 

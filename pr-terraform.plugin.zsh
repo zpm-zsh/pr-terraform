@@ -5,25 +5,22 @@
 
 : ${PR_TERRAFORM_SYMBOL:='󱁢'}
 
-if (( $+functions[zpm] )); then
-  zpm load zpm-zsh/colors
-  zpm load zpm-zsh/helpers
-fi
+if (( $+functions[zpm] )); then zpm load zpm-zsh/colors; fi
 
 typeset -g pr_terraform=''
 
 function _pr_terraform() {
   pr_terraform=''
 
-  is-recursive-exist .terraform || return 0
-
-  # Nearest .terraform directory up the tree; its environment file holds the workspace.
+  # Nearest .terraform directory up the tree; TF_WORKSPACE wins over its environment file.
   local dir=$PWD workspace=default
   while [[ ! -d $dir/.terraform && $dir != / ]]; do
     dir=${dir:h}
   done
   [[ -d $dir/.terraform ]] || return 0
-  if [[ -r $dir/.terraform/environment ]]; then
+  if [[ -n $TF_WORKSPACE ]]; then
+    workspace=$TF_WORKSPACE
+  elif [[ -r $dir/.terraform/environment ]]; then
     workspace=${"$(<$dir/.terraform/environment)"//$'\n'/}
     [[ -n $workspace ]] || workspace=default
   fi

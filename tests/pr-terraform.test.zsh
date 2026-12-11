@@ -2,7 +2,6 @@
 source "${PROMPT_BUILDER:?set PROMPT_BUILDER to a zpm-zsh/prompt-builder checkout}/ci/harness.zsh"
 
 load_plugin colors
-load_plugin helpers
 
 local root="$(mktemp -d)"
 trap 'command rm -rf "$root"' EXIT
@@ -33,5 +32,10 @@ assert_eq 0 "$(plain "$pr_terraform" | grep -c '%{')" 'a literal % does not open
 PR_TERRAFORM_SYMBOL=X
 run_hooks
 assert_match 'X staging' "$(plain "$pr_terraform")" 'symbol set after load takes effect'
+
+export TF_WORKSPACE=fromenv
+run_hooks
+assert_match 'fromenv' "$(plain "$pr_terraform")" 'TF_WORKSPACE wins over the environment file'
+unset TF_WORKSPACE
 
 harness_finish
